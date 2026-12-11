@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رادار هوشمند پول بورس (نسخه VIP) | معرفی امکانات و تعرفه اشتراک‌ها</title>
+  <meta name="description" content="رادار هوشمند پول بورس: شکار لحظه‌ای نمادهای قبل از حرکت، رصد جریان پول حقیقی، اردربوک ۵ سطری، کدبه‌کد و تحلیل تکنیکال خودکار روی موبایل و دسکتاپ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #047857;
+      --accent-hover: #065f46;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --pro-accent: #1d4ed8;
+      --pro-soft: #eff6ff;
+      --pro-border: #bfdbfe;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --tg: #0284c7;
+      --tg-hover: #0369a1;
+    }
+    html.dark {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-alt: #131d33;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.13);
+      --accent-border: rgba(16, 185, 129, 0.42);
+      --pro-accent: #60a5fa;
+      --pro-soft: rgba(59, 130, 246, 0.13);
+      --pro-border: rgba(96, 165, 250, 0.36);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --tg: #38bdf8;
+      --tg-hover: #0ea5e9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", Tahoma, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar — 3 Clean Zones */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-link {
+      font-weight: 900;
+      font-size: 15.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover { color: var(--accent); }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-pro {
+      background: var(--pro-accent);
+      border-color: var(--pro-accent);
+      color: #ffffff;
+    }
+    .btn-pro:hover { opacity: 0.92; }
+    .btn-tg {
+      background: var(--tg);
+      border-color: var(--tg);
+      color: #ffffff;
+    }
+    .btn-tg:hover { background: var(--tg-hover); border-color: var(--tg-hover); }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 12.5px; }
+
+    /* Hero Section */
+    .hero {
+      padding: 48px 0 42px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .hero-eyebrow {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+    .hero-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 3.6vw, 2.95rem);
+      line-height: 1.32;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .hero-desc {
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 60ch;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 560px) {
+      .hero-facts { grid-template-columns: 1fr; }
+    }
+    .hero-fact-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .hero-fact-lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Live Terminal Preview Mockup (Zero External Images) */
+    .preview-shell {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .preview-body {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .sig-card {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .sig-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .sig-name {
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .sig-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .sig-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    @media (max-width: 480px) {
+      .sig-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .sig-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+    }
+    .sig-cell span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .sig-cell strong {
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .book-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 12px;
+    }
+    .book-bar {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--danger-soft);
+      overflow: hidden;
+      display: flex;
+      margin-top: 7px;
+    }
+    .book-buy { width: 74%; background: var(--accent); }
+    .book-sell { width: 26%; background: var(--danger); }
+
+    /* Section Headings */
+    .section { padding: 52px 0; }
+    .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 28px; max-width: 720px; }
+    .sec-kicker { font-size: 12.5px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .sec-title { margin: 0 0 8px; font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 900; line-height: 1.35; }
+    .sec-sub { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Asymmetric Capabilities Bento */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bento-wide { grid-column: span 7; }
+    .bento-std { grid-column: span 5; }
+    .bento-half { grid-column: span 6; }
+    @media (max-width: 860px) {
+      .bento-wide, .bento-std, .bento-half { grid-column: span 12; }
+    }
+    .bento-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .bento-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .bento-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+
+    /* Interactive Control Bar for Pricing */
+    .calc-controls {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .calc-controls { grid-template-columns: 1fr; }
+    }
+    .ctrl-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .seg-btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .seg-btn:hover { border-color: var(--accent); }
+    .seg-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .seg-disc {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-right: 4px;
+    }
+
+    /* Broker-Style Vertical Columns */
+    .broker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px) {
+      .broker-grid { grid-template-columns: 1fr; }
+    }
+    .tier-col {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .tier-col.featured {
+      border: 2px solid var(--accent);
+    }
+    .tier-col.pro-tier {
+      border-top: 4px solid var(--pro-accent);
+    }
+    .tier-col.trial-tier {
+      border-top: 4px solid var(--muted);
+    }
+    .tier-head {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tier-col.featured .tier-head {
+      background: var(--accent-soft);
+    }
+    .tier-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .tier-name {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 900;
+    }
+    .tier-tagline {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .tier-price-box {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .price-orig {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: line-through;
+      min-height: 20px;
+    }
+    .price-main {
+      font-size: 27px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.25;
+      margin: 2px 0 4px;
+    }
+    .price-unit {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .price-subline {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+    .price-save {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    /* Inside-card 1m to 12m Vertical Duration Breakdown */
+    .dur-list {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+    .dur-list-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .dur-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .dur-row:hover { border-color: var(--accent); }
+    .dur-row.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .dur-row-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .dur-row-right {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .disc-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Features Vertical List */
+    .feat-list {
+      list-style: none;
+      margin: 0;
+      padding: 16px 20px;
+      display: grid;
+      gap: 9px;
+      flex: 1;
+    }
+    .feat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .feat-item.off {
+      color: var(--muted);
+      opacity: 0.72;
+    }
+    .feat-mark {
+      font-weight: 900;
+      flex-shrink: 0;
+      width: 18px;
+      text-align: center;
+    }
+    .feat-mark.ok { color: var(--accent); }
+    .feat-mark.no { color: var(--danger); }
+
+    .tier-foot {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Full 1-to-12 Month + Device Matrix Table */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 26px;
+    }
+    .table-head-bar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      min-width: 780px;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface-alt); }
+    .strike-sm {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* Telegram Contact Box */
+    .tg-banner {
+      background: var(--surface);
+      border: 2px solid var(--tg);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .tg-handle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--tg);
+      direction: ltr;
+    }
+    .tg-handle-pill:hover { border-color: var(--tg); text-decoration: underline; }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 18px 20px;
+    }
+    .faq-q {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .faq-a {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 3-Zone Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-link">رادار هوشمند پول بورس (نسخه VIP)</a>
+      <nav class="nav-links" aria-label="منوی اصلی صفحه">
+        <a href="#features" class="nav-link">امکانات سامانه</a>
+        <a href="#pricing" class="nav-link">مقایسه حساب‌ها</a>
+        <a href="#schedule" class="nav-link">جدول ۱ تا ۱۲ ماهه</a>
+        <a href="#faq" class="nav-link">سوالات متداول</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="theme-toggle" type="button" class="btn btn-sm" aria-label="تغییر تم">تم مشکی</button>
+        <a href="https://drsite.github.io/VIPRadarBurs/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">شروع تست ۷ روزه</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">پلتفرم آنلاین تابلوخوانی و جریان پول هوشمند بورس ایران</div>
+        <h1 class="hero-title">شکار نمادهای آماده حرکت و رصد لحظه‌ای پول هوشمند؛ روی موبایل و ویندوز</h1>
+        <p class="hero-desc">
+          بدون نیاز به کدنویسی فیلتر، نصب نرم‌افزار جانبی یا نشستن پای چارت‌های سنگین؛ تمام خروجی‌های فیلترشده شامل میز شکار لقمه آماده، اردربوک ۵ سطری، کدبه‌کد حقوقی به حقیقی، حباب NAV صندوق‌ها و تحلیل تکنیکال روزانه را یک‌جا و لحظه‌ای در اختیار داشته باشید.
+        </p>
+        <div class="hero-cta-row">
+          <a id="hero-tg-btn" href="https://t.me/VipRadarburs" target="_blank" rel="noopener noreferrer" class="btn btn-tg">
+            سفارش مستقیم در تلگرام (@VipRadarburs)
+          </a>
+          <a href="https://drsite.github.io/VIPRadarBurs/" target="_blank" rel="noopener noreferrer" class="btn">
+            ورود و شروع ۷ روز تست رایگان
+          </a>
+        </div>
+        <div class="hero-facts">
+          <div>
+            <div class="hero-fact-val num">۷ روز تست رایگان</div>
+            <div class="hero-fact-lbl">۲ روز کامل ProMax + ۵ روز Pro</div>
+          </div>
+          <div>
+            <div class="hero-fact-val num">تا ۳۰٪ تخفیف</div>
+            <div class="hero-fact-lbl">برای اشتراک‌های ۳، ۶ و ۱۲ ماهه</div>
+          </div>
+          <div>
+            <div class="hero-fact-val num">تحت وب و موبایل</div>
+            <div class="hero-fact-lbl">اتصال آنی با کد لایسنس اختصاصی</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crisp Product Showcase Card (Pure HTML/CSS, no external assets) -->
+      <div class="preview-shell" aria-label="پیش‌نمایش خروجی زنده رادار">
+        <div class="preview-head">
+          <span>نمای نمونه میز شکار لقمه آماده (ProMax)</span>
+          <span class="mono" style="color:var(--accent);">LIVE DATA</span>
+        </div>
+        <div class="preview-body">
+          <div class="sig-card">
+            <div class="sig-top">
+              <div>
+                <span class="sig-name">نماد نمونه پیشرو</span>
+                <span class="muted" style="font-size:12px;margin-right:6px;">· گروه فلزات · خریدار 2.45x</span>
+              </div>
+              <span class="sig-tag">۵/۵ تیک ★ لقمه آماده</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-soft);">
+              ورود پول حقیقی + حجم ۲.۳ برابر میانگین ماه · خروج از فشردگی قبل از سقف
+            </div>
+            <div class="sig-metrics">
+              <div class="sig-cell"><span>محدوده ورود</span><strong class="mono" style="color:var(--accent);">۴,۱۲۰ - ۴,۱۸۰</strong></div>
+              <div class="sig-cell"><span>حد ضرر (SL)</span><strong class="mono" style="color:var(--danger);">۳,۹۱۰ (-۵٪)</strong></div>
+              <div class="sig-cell"><span>هدف ۱</span><strong class="mono" style="color:var(--accent);">۴,۶۵۰ (+۱۱٪)</strong></div>
+              <div class="sig-cell"><span>نسبت R:R</span><strong class="mono">۱ : ۲.۳۵</strong></div>
+            </div>
+          </div>
+          <div class="book-strip">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span>تراز اردربوک ۵ سطر اول</span>
+              <span class="mono" style="color:var(--accent);font-weight:800;">نسبت تقاضا 2.84x · حمایت حقوقی</span>
+            </div>
+            <div class="book-bar">
+              <div class="book-buy"></div>
+              <div class="book-sell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities Section -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">امکانات تخصصی سامانه</div>
+        <h2 class="sec-title">تمامی ابزارهای تصمیم‌گیری معامله‌گر در یک داشبورد یکپارچه</h2>
+        <p class="sec-sub">هر ماژول با هدف حذف نویزهای بازار و نمایش سریع موقعیت‌های با ریسک کنترل‌شده طراحی شده است.</p>
+      </div>
+      <div class="bento">
+        <article class="bento-card bento-wide">
+          <div class="bento-num num">۰۱ · ویژه اشتراک ProMax</div>
+          <h3 class="bento-title">میز شکار لقمه آماده، حد ضرر و نسبت ریسک به ریوارد (R:R)</h3>
+          <p class="bento-desc">
+            حذف خودکار صف‌های خرید قفل‌شده، نمادهای اشباع و صندوق‌های درآمد ثابت؛ ارائه مستقیم نقطه ورود بهینه، حد ضرر، دو هدف قیمتی، نسبت R:R و چک‌لیست ۵ مرحله‌ای تابلو برای نمادهای قبل از حرکت.
+          </p>
+        </article>
+        <article class="bento-card bento-std">
+          <div class="bento-num num">۰۲ · ویژه اشتراک ProMax</div>
+          <h3 class="bento-title">سوپر فیلتر میکس چندشرطی</h3>
+          <p class="bento-desc">
+            ترکیب هم‌زمان قدرت خریدار، ورود پول، حجم مشکوک، کدبه‌کد و وضعیت تکنیکال برای استخراج نمادهایی که چند سیگنال هم‌راستا دارند.
+          </p>
+        </article>
+        <article class="bento-card bento-std">
+          <div class="bento-num num">۰۳ · در هر دو سطح Pro و ProMax</div>
+          <h3 class="bento-title">اردربوک ۵ سطری و تشخیص کدبه‌کد</h3>
+          <p class="bento-desc">
+            رصد لحظه‌ای تراز تقاضا و عرضه در ۵ سطر اول تابلو، شناسایی جمع‌آوری از منفی، سفارش‌های ترس و حمایت یا تخلیه حقوقی.
+          </p>
+        </article>
+        <article class="bento-card bento-wide">
+          <div class="bento-num num">۰۴ · در هر دو سطح Pro و ProMax</div>
+          <h3 class="bento-title">ردپای پول در صنایع، طلا و نقره، و تحلیل تکنیکال خودکار</h3>
+          <p class="bento-desc">
+            پایش جریان نقدینگی بین صنایع بورس، پیدا کردن لیدرهای آماده خرید با P/E زیر گروه، جدول اختصاصی صندوق‌های طلا، نقره و اهرمی با حباب NAV لحظه‌ای، به‌علاوه تحلیل تکنیکال ایچیموکو، مکدی، RSI، واگرایی، پیوت و پایش سبد شخصی شما.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Broker-Style Vertical Pricing Columns -->
+  <section id="pricing" class="section section-alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">تعرفه شفاف اشتراک‌ها (از ۱ ماهه تا ۱ ساله)</div>
+        <h2 class="sec-title">مقایسه عمودی حساب‌های کاربری و محاسبه‌گر دستگاه اضافه</h2>
+        <p class="sec-sub">
+          مدت اشتراک و تعداد دستگاه (مرورگر هم‌زمان) را انتخاب کنید تا مبلغ دقیق با احتساب تخفیف پلکانی و امکان سفارش مستقیم در تلگرام نمایش داده شود.
+        </p>
+      </div>
+
+      <!-- Interactive Period & Device Calculator -->
+      <div class="calc-controls" aria-label="تنظیمات محاسبه اشتراک">
+        <div>
+          <span class="ctrl-label">۱. انتخاب مدت اشتراک و درصد تخفیف:</span>
+          <div class="seg-group" id="dur-selector">
+            <button type="button" class="seg-btn active" data-months="1">۱ ماهه <span class="seg-disc">(پایه)</span></button>
+            <button type="button" class="seg-btn" data-months="3">۳ ماهه <span class="seg-disc">(۱۵٪ تخفیف)</span></button>
+            <button type="button" class="seg-btn" data-months="6">۶ ماهه <span class="seg-disc">(۲۲٪ تخفیف)</span></button>
+            <button type="button" class="seg-btn" data-months="12">۱۲ ماهه / ۱ ساله <span class="seg-disc">(۳۰٪ تخفیف)</span></button>
+          </div>
+        </div>
+        <div>
+          <span class="ctrl-label">۲. تعداد دستگاه / مرورگر هم‌زمان (هر دستگاه اضافه +۳۰٪ پایه):</span>
+          <div class="seg-group" id="dev-selector">
+            <button type="button" class="seg-btn active" data-devices="1">۱ دستگاه</button>
+            <button type="button" class="seg-btn" data-devices="2">۲ دستگاه</button>
+            <button type="button" class="seg-btn" data-devices="3">۳ دستگاه</button>
+            <button type="button" class="seg-btn" data-devices="4">۴ دستگاه</button>
+            <button type="button" class="seg-btn" data-devices="5">۵ دستگاه</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Broker-Style Vertical Columns -->
+      <div class="broker-grid">
+        <!-- Column 1: 7-Day Smart Free Trial -->
+        <article class="tier-col trial-tier">
+          <div class="tier-head">
+            <div class="tier-kicker" style="color:var(--muted);">حساب آزمایشی · TRIAL</div>
+            <h3 class="tier-name">تست هوشمند ۷ روزه</h3>
+            <p class="tier-tagline">ارزیابی عملی سامانه قبل از خرید اشتراک</p>
+          </div>
+          <div class="tier-price-box">
+            <div class="price-orig">&nbsp;</div>
+            <div class="price-main">رایگان <span class="price-unit">/ ۷ روز</span></div>
+            <div class="price-subline">۱ دستگاه · فعال‌سازی فوری داخل پرتال</div>
+            <span class="price-save">۲ روز اول ProMax + ۵ روز Pro</span>
+          </div>
+          <div class="dur-list">
+            <div class="dur-list-title">ساختار دوره آزمایشی</div>
+            <div class="dur-row" style="cursor:default;">
+              <div class="dur-row-left">
+                <strong>روز ۱ و ۲</strong>
+                <span class="muted" style="font-size:11.5px;">دسترسی کامل ProMax</span>
+              </div>
+              <div class="dur-row-right">
+                <strong style="color:var(--accent);">رایگان</strong>
+                <span class="muted" style="font-size:11px;">شامل میز شکار</span>
+              </div>
+            </div>
+            <div class="dur-row" style="cursor:default;">
+              <div class="dur-row-left">
+                <strong>روز ۳ تا ۷</strong>
+                <span class="muted" style="font-size:11.5px;">ادامه با سطح Pro استاندارد</span>
+              </div>
+              <div class="dur-row-right">
+                <strong style="color:var(--pro-accent);">رایگان</strong>
+                <span class="muted" style="font-size:11px;">۱ دستگاه اختصاصی</span>
+              </div>
+            </div>
+          </div>
+          <ul class="feat-list">
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>میز شکار لقمه آماده و سوپرفیلتر (۴۸ ساعت اول)</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>ردپای پول در صنایع و لیدرهای آماده</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>رصد طلا، نقره، صندوق‌های اهرمی و حباب NAV</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>تحلیل تکنیکال، اردربوک ۵ سطری و رصد سبد من</span></li>
+            <li class="feat-item off"><span class="feat-mark no">×</span><span>افزودن دستگاه اضافه ندارد (فقط ۱ بار برای هر سیستم)</span></li>
+          </ul>
+          <div class="tier-foot">
+            <a href="https://drsite.github.io/VIPRadarBurs/" target="_blank" rel="noopener noreferrer" class="btn">
+              شروع تست ۷ روزه رایگان
+            </a>
+          </div>
+        </article>
+
+        <!-- Column 2: Pro Standard -->
+        <article class="tier-col pro-tier">
+          <div class="tier-head">
+            <div class="tier-kicker" style="color:var(--pro-accent);">حساب تحلیلی · PRO</div>
+            <h3 class="tier-name">اشتراک استاندارد Pro</h3>
+            <p class="tier-tagline">پایه ماهانه ۵۵۰,۰۰۰ ت + ۱۶۵,۰۰۰ ت هر دستگاه اضافه</p>
+          </div>
+          <div class="tier-price-box">
+            <div class="price-orig mono" id="pro-orig-price">&nbsp;</div>
+            <div class="price-main mono"><span id="pro-final-price">550,000</span> <span class="price-unit">تومان</span></div>
+            <div class="price-subline" id="pro-subline">برای ۱ ماه · ۱ دستگاه (پایه ماهانه 550,000 ت)</div>
+            <span class="price-save" id="pro-save-badge">بدون تخفیف دوره ۱ ماهه</span>
+          </div>
+          <div class="dur-list" id="pro-dur-rows">
+            <div class="dur-list-title">جدول کامل ۱ ماهه تا ۱ ساله + دستگاه اضافه (کلیک برای انتخاب)</div>
+          </div>
+          <ul class="feat-list">
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>ردپای پول در صنایع و کشف لیدرهای زیر P/E گروه</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>تابلو اختصاصی طلا، نقره، اهرمی و حباب NAV</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>فیلترهای حجم مشکوک، کدبه‌کد، تیک پایانی و سفارش ترس</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>ایچیموکو، مکدی، RSI، واگرایی، کندل و پیوت خودکار</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>پایش سبد شخصی من و هشدار خروج لحظه‌ای</span></li>
+            <li class="feat-item off"><span class="feat-mark no">×</span><span>شامل میز شکار لقمه آماده (ورود/SL/R:R) نیست</span></li>
+            <li class="feat-item off"><span class="feat-mark no">×</span><span>شامل سوپرفیلتر ترکیبی میکس نیست</span></li>
+          </ul>
+          <div class="tier-foot">
+            <a id="pro-order-btn" href="https://t.me/VipRadarburs" target="_blank" rel="noopener noreferrer" class="btn btn-pro">
+              سفارش اشتراک Pro در تلگرام
+            </a>
+          </div>
+        </article>
+
+        <!-- Column 3: ProMax VIP (Featured) -->
+        <article class="tier-col featured">
+          <div class="tier-head">
+            <div class="tier-kicker" style="color:var(--accent);">حساب کامل و پیشنهاد ویژه · PROMAX</div>
+            <h3 class="tier-name">اشتراک کامل ProMax</h3>
+            <p class="tier-tagline">پایه ماهانه ۸۹۰,۰۰۰ ت + ۲۶۷,۰۰۰ ت هر دستگاه اضافه</p>
+          </div>
+          <div class="tier-price-box">
+            <div class="price-orig mono" id="promax-orig-price">&nbsp;</div>
+            <div class="price-main mono" style="color:var(--accent);"><span id="promax-final-price">890,000</span> <span class="price-unit">تومان</span></div>
+            <div class="price-subline" id="promax-subline">برای ۱ ماه · ۱ دستگاه (پایه ماهانه 890,000 ت)</div>
+            <span class="price-save" id="promax-save-badge">بدون تخفیف دوره ۱ ماهه</span>
+          </div>
+          <div class="dur-list" id="promax-dur-rows">
+            <div class="dur-list-title">جدول کامل ۱ ماهه تا ۱ ساله + دستگاه اضافه (کلیک برای انتخاب)</div>
+          </div>
+          <ul class="feat-list">
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span><strong>میز شکار لقمه آماده:</strong> محدوده ورود، حد ضرر و ۲ تارگت</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span><strong>چک‌لیست ۵ تایی و محاسبه خودکار R:R</strong> روی تک‌تک شکارها</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span><strong>سوپر فیلتر میکس چندشرطی</strong> و فیلتر شکار قبل حرکت</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>تمامی امکانات ردپای پول صنایع، طلا و نقره و حباب NAV</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>اسکنر کامل تابلوخوانی، اردربوک ۵ سطری و کدبه‌کد</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>تحلیل تکنیکال کامل + پایش سبد شخصی بدون محدودیت</span></li>
+            <li class="feat-item"><span class="feat-mark ok">✓</span><span>اولویت پشتیبانی مستقیم و ارتقای رایگان نسخه‌ها</span></li>
+          </ul>
+          <div class="tier-foot">
+            <a id="promax-order-btn" href="https://t.me/VipRadarburs" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              سفارش اشتراک ProMax در تلگرام
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Full 1m to 12m + Extra Device Matrix Table -->
+      <div id="schedule" class="table-card">
+        <div class="table-head-bar">
+          <div>
+            <strong style="font-size:15.5px;">جدول کامل محاسبه تعرفه ۱ ماهه تا ۱ ساله و افزودن هر دستگاه اضافه</strong>
+            <div class="muted" style="font-size:12.5px;">درصد تخفیف دوره‌ای هم روی اشتراک پایه ۱ دستگاه و هم روی هزینه هر دستگاه اضافه اعمال می‌شود.</div>
+          </div>
+          <a href="https://t.me/VipRadarburs" target="_blank" rel="noopener noreferrer" class="btn btn-tg btn-sm">استعلام و خرید در @VipRadarburs</a>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>دوره و تخفیف</th>
+                <th>اشتراک</th>
+                <th>۱ دستگاه (با تخفیف)</th>
+                <th>هر دستگاه اضافه</th>
+                <th>مجموع ۲ دستگاه</th>
+                <th>مجموع ۳ دستگاه</th>
+                <th>سفارش سریع</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Clickable Telegram Section -->
+  <section class="section">
+    <div class="container">
+      <div class="tg-banner">
+        <div style="max-width:640px;">
+          <div class="sec-kicker" style="color:var(--tg);">ارتباط مستقیم و صدور فوری لایسنس</div>
+          <h2 style="margin:0 0 8px;font-size:21px;font-weight:900;">سفارش اشتراک یا دریافت مشاوره مستقیم در تلگرام</h2>
+          <p style="margin:0;color:var(--ink-soft);font-size:14px;">
+            برای دریافت کد لایسنس اشتراک Pro یا ProMax (از ۱ ماهه تا ۱ ساله و با هر تعداد دستگاه مورد نیاز)، مستقیماً روی آیدی تلگرام زیر کلیک کنید تا وارد صفحه چت شوید:
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+          <a href="https://t.me/VipRadarburs" target="_blank" rel="noopener noreferrer" class="tg-handle-pill" title="کلیک برای باز کردن تلگرام @VipRadarburs">
+            @VipRadarburs
+          </a>
+          <a href="https://t.me/VipRadarburs" target="_blank" rel="noopener noreferrer" class="btn btn-tg">
+            ورود مستقیم به تلگرام (VipRadarburs)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section-alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">پرسش‌های پرتکرار</div>
+        <h2 class="sec-title">راهنمای سریع استفاده از اشتراک‌ها</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3 class="faq-q">تفاوت اصلی Pro و ProMax چیست؟</h3>
+          <p class="faq-a">در اشتراک Pro تمام بخش‌های صنایع، طلا و نقره و حباب NAV، اسکنر حجم مشکوک و کدبه‌کد، تکنیکال و رصد سبد من باز است. در ProMax علاوه بر همه این‌ها، میز شکار لقمه آماده (همراه با محدوده ورود، حد ضرر، تارگت‌ها، R:R و چک‌لیست ۵ تایی) و سوپرفیلتر میکس نیز فعال می‌شود.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">محدودیت دستگاه یا مرورگر اضافه چطور کار می‌کند؟</h3>
+          <p class="faq-a">اشتراک پایه برای ۱ مرورگر/دستگاه است (مثلاً فقط موبایل یا فقط لپ‌تاپ). اگر می‌خواهید هم‌زمان روی موبایل و سیستم دیگر یا برای همکار خود استفاده کنید، می‌توانید با پرداخت هزینه هر دستگاه اضافه (+۳۰٪ پایه)، سقف ۲، ۳ یا بیشتر دستگاه را روی کد لایسنس خود دریافت کنید.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">چطور می‌توانم قبل از خرید تست کنم؟</h3>
+          <p class="faq-a">کافی است وارد پرتال شوید و دکمه «شروع ۷ روز تست رایگان» را بزنید. بدون نیاز به وارد کردن کارت بانکی، ۲ روز اول دسترسی کامل ProMax و ۵ روز بعدی دسترسی Pro برای شما فعال می‌شود.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">آیا امکان ارتقا از Pro به ProMax در میانه دوره وجود دارد؟</h3>
+          <p class="faq-a">بله؛ هر زمان بخواهید می‌توانید از طریق تلگرام <a href="https://t.me/VipRadarburs" target="_blank" rel="noopener noreferrer" dir="ltr" style="color:var(--tg);font-weight:800;text-decoration:underline;">@VipRadarburs</a> درخواست ارتقا بدهید تا بدون تغییر کد لایسنس، دسترسی شما روی همان اشتراک به ProMax ارتقا پیدا کند.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiet Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>رادار هوشمند پول بورس (نسخه VIP) · پلتفرم آنلاین تابلوخوانی و جریان پول هوشمند بورس</div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <a href="https://drsite.github.io/VIPRadarBurs/" target="_blank" rel="noopener noreferrer" style="font-weight:700;">ورود به پرتال مشترکین</a>
+        <a href="https://t.me/VipRadarburs" target="_blank" rel="noopener noreferrer" dir="ltr" style="color:var(--tg);font-weight:800;">t.me/VipRadarburs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var TG_URL = 'https://t.me/VipRadarburs';
+      var PLANS = {
+        PRO: {
+          key: 'PRO',
+          nameFa: 'Pro (استاندارد)',
+          baseMonthly: 550000,
+          extraMonthly: 165000
+        },
+        PROMAX: {
+          key: 'PROMAX',
+          nameFa: 'ProMax (کامل)',
+          baseMonthly: 890000,
+          extraMonthly: 267000
+        }
+      };
+      var DURATIONS = [
+        { months: 1, label: '۱ ماهه', discountPct: 0 },
+        { months: 3, label: '۳ ماهه', discountPct: 15 },
+        { months: 6, label: '۶ ماهه', discountPct: 22 },
+        { months: 12, label: '۱۲ ماهه (۱ ساله)', discountPct: 30 }
+      ];
+
+      var state = {
+        months: 1,
+        devices: 1
+      };
+
+      function fmt(n) {
+        return Math.round(Number(n || 0)).toLocaleString('en-US');
+      }
+
+      function calcPrice(planKey, months, devices) {
+        var plan = PLANS[planKey];
+        var dur = DURATIONS.find(function (d) { return d.months === months; }) || DURATIONS[0];
+        var dCount = Math.max(1, Math.min(10, Number(devices || 1)));
+        var rawBase = plan.baseMonthly * dur.months;
+        var rawExtraPerDev = plan.extraMonthly * dur.months;
+        var rawTotal = rawBase + (dCount - 1) * rawExtraPerDev;
+        var factor = (100 - dur.discountPct) / 100;
+        var finalBase = Math.round(rawBase * factor);
+        var finalExtraPerDev = Math.round(rawExtraPerDev * factor);
+        var finalTotal = finalBase + (dCount - 1) * finalExtraPerDev;
+        var saved = rawTotal - finalTotal;
+        var monthlyEq = Math.round(finalTotal / dur.months);
+        return {
+          dur: dur,
+          devices: dCount,
+          rawTotal: rawTotal,
+          finalBase: finalBase,
+          finalExtraPerDev: finalExtraPerDev,
+          finalTotal: finalTotal,
+          saved: saved,
+          monthlyEq: monthlyEq
+        };
+      }
+
+      function buildTgOrderUrl(planKey, months, devices) {
+        var plan = PLANS[planKey];
+        var calc = calcPrice(planKey, months, devices);
+        var msg = 'سلام وقت بخیر\n'
+          + 'درخواست تهیه اشتراک ' + plan.nameFa + '\n'
+          + 'مدت: ' + calc.dur.label + (calc.dur.discountPct > 0 ? ' (' + calc.dur.discountPct + '٪ تخفیف)' : '') + '\n'
+          + 'تعداد دستگاه: ' + calc.devices + ' دستگاه\n'
+          + 'مبلغ محاسبه‌شده: ' + fmt(calc.finalTotal) + ' تومان';
+        return TG_URL + '?text=' + encodeURIComponent(msg);
+      }
+
+      function renderPlanCard(planKey, prefix) {
+        var calc = calcPrice(planKey, state.months, state.devices);
+        var origEl = document.getElementById(prefix + '-orig-price');
+        var finalEl = document.getElementById(prefix + '-final-price');
+        var subEl = document.getElementById(prefix + '-subline');
+        var saveEl = document.getElementById(prefix + '-save-badge');
+        var orderBtn = document.getElementById(prefix + '-order-btn');
+        var listEl = document.getElementById(prefix + '-dur-rows');
+
+        if (origEl) {
+          origEl.textContent = calc.dur.discountPct > 0 ? ('قیمت بدون تخفیف: ' + fmt(calc.rawTotal) + ' تومان') : '\u00A0';
+        }
+        if (finalEl) finalEl.textContent = fmt(calc.finalTotal);
+        if (subEl) {
+          subEl.textContent = 'برای ' + calc.dur.label + ' · ' + calc.devices + ' دستگاه (معادل ماهانه ' + fmt(calc.monthlyEq) + ' ت)';
+        }
+        if (saveEl) {
+          saveEl.textContent = calc.dur.discountPct > 0
+            ? (calc.dur.discountPct + '٪ تخفیف · صرفه‌جویی ' + fmt(calc.saved) + ' تومان')
+            : ('هر دستگاه اضافه: +' + fmt(calc.finalExtraPerDev) + ' تومان');
+        }
+        if (orderBtn) {
+          orderBtn.href = buildTgOrderUrl(planKey, state.months, state.devices);
+        }
+        if (listEl) {
+          var titleHtml = '<div class="dur-list-title">تعرفه ۱ تا ۱۲ ماهه + هر دستگاه اضافه (' + calc.devices + ' دستگاه انتخاب‌شده):</div>';
+          var rowsHtml = DURATIONS.map(function (d) {
+            var c = calcPrice(planKey, d.months, state.devices);
+            var isSel = d.months === state.months;
+            return '<button type="button" class="dur-row' + (isSel ? ' selected' : '') + '" data-pick-months="' + d.months + '">'
+              + '<div class="dur-row-left">'
+              + '<strong>' + d.label + (d.discountPct > 0 ? ' <span class="disc-tag">(' + d.discountPct + '٪ تخفیف)</span>' : '') + '</strong>'
+              + '<span class="muted" style="font-size:11px;">هر دستگاه اضافه: <span class="mono">+' + fmt(c.finalExtraPerDev) + '</span> ت</span>'
+              + '</div>'
+              + '<div class="dur-row-right">'
+              + '<strong class="mono" style="font-size:13px;">' + fmt(c.finalTotal) + ' ت</strong>'
+              + (d.discountPct > 0 ? '<span class="strike-sm mono">' + fmt(c.rawTotal) + '</span>' : '<span class="muted" style="font-size:10.5px;">ماهانه ' + fmt(c.monthlyEq) + ' ت</span>')
+              + '</div>'
+              + '</button>';
+          }).join('');
+          listEl.innerHTML = titleHtml + rowsHtml;
+        }
+      }
+
+      function renderScheduleMatrix() {
+        var tbody = document.getElementById('matrix-tbody');
+        if (!tbody) return;
+        var rows = [];
+        DURATIONS.forEach(function (d) {
+          ['PRO', 'PROMAX'].forEach(function (pKey, idx) {
+            var c1 = calcPrice(pKey, d.months, 1);
+            var c2 = calcPrice(pKey, d.months, 2);
+            var c3 = calcPrice(pKey, d.months, 3);
+            var planLabel = pKey === 'PROMAX'
+              ? '<strong style="color:var(--accent);">ProMax (کامل)</strong>'
+              : '<strong style="color:var(--pro-accent);">Pro (استاندارد)</strong>';
+            var durBadge = idx === 0
+              ? '<strong>' + d.label + '</strong>' + (d.discountPct > 0 ? '<div class="disc-tag">' + d.discountPct + '٪ تخفیف</div>' : '<div class="muted" style="font-size:11px;">تعرفه پایه</div>')
+              : '<span class="muted" style="font-size:12px;">' + d.label + '</span>';
+            rows.push(
+              '<tr>'
+              + '<td>' + durBadge + '</td>'
+              + '<td>' + planLabel + '</td>'
+              + '<td class="mono"><strong>' + fmt(c1.finalTotal) + ' ت</strong>' + (d.discountPct > 0 ? '<span class="strike-sm">' + fmt(c1.rawTotal) + ' ت</span>' : '') + '</td>'
+              + '<td class="mono">+' + fmt(c1.finalExtraPerDev) + ' ت</td>'
+              + '<td class="mono"><strong>' + fmt(c2.finalTotal) + ' ت</strong></td>'
+              + '<td class="mono"><strong>' + fmt(c3.finalTotal) + ' ت</strong></td>'
+              + '<td><a href="' + buildTgOrderUrl(pKey, d.months, state.devices) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm">سفارش (' + state.devices + ' دستگاه)</a></td>'
+              + '</tr>'
+            );
+          });
+        });
+        tbody.innerHTML = rows.join('');
+      }
+
+      function renderAll() {
+        document.querySelectorAll('#dur-selector .seg-btn').forEach(function (b) {
+          b.classList.toggle('active', Number(b.getAttribute('data-months')) === state.months);
+        });
+        document.querySelectorAll('#dev-selector .seg-btn').forEach(function (b) {
+          b.classList.toggle('active', Number(b.getAttribute('data-devices')) === state.devices);
+        });
+        renderPlanCard('PRO', 'pro');
+        renderPlanCard('PROMAX', 'promax');
+        renderScheduleMatrix();
+        var heroBtn = document.getElementById('hero-tg-btn');
+        if (heroBtn) heroBtn.href = buildTgOrderUrl('PROMAX', state.months, state.devices);
+      }
+
+      document.getElementById('dur-selector').addEventListener('click', function (e) {
+        var btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        state.months = Number(btn.getAttribute('data-months') || 1);
+        renderAll();
+      });
+
+      document.getElementById('dev-selector').addEventListener('click', function (e) {
+        var btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        state.devices = Number(btn.getAttribute('data-devices') || 1);
+        renderAll();
+      });
+
+      document.getElementById('pricing').addEventListener('click', function (e) {
+        var row = e.target.closest('[data-pick-months]');
+        if (!row) return;
+        state.months = Number(row.getAttribute('data-pick-months') || 1);
+        renderAll();
+      });
+
+      var themeBtn = document.getElementById('theme-toggle');
+      function syncThemeLabel() {
+        var isDark = document.documentElement.classList.contains('dark');
+        if (themeBtn) themeBtn.textContent = isDark ? 'تم روشن' : 'تم مشکی';
+      }
+      try {
+        if (localStorage.getItem('drsite_radar_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+      syncThemeLabel();
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('drsite_radar_theme', isDark ? 'dark' : 'light'); } catch {}
+          syncThemeLabel();
+        });
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
