@@ -651,6 +651,28 @@
       color: var(--muted);
       text-decoration: line-through;
     }
+    .row-order-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .row-dev-select {
+      min-height: 36px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .row-dev-select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
     /* Telegram Contact Box */
     .tg-banner {
@@ -878,13 +900,11 @@
           </div>
         </div>
         <div>
-          <span class="ctrl-label">۲. تعداد دستگاه / مرورگر هم‌زمان (هر دستگاه اضافه +۳۰٪ پایه):</span>
+          <span class="ctrl-label">۲. تعداد دستگاه / مرورگر هم‌زمان (حداکثر ۳ دستگاه · هر دستگاه اضافه +۳۰٪ پایه):</span>
           <div class="seg-group" id="dev-selector">
             <button type="button" class="seg-btn active" data-devices="1">۱ دستگاه</button>
             <button type="button" class="seg-btn" data-devices="2">۲ دستگاه</button>
             <button type="button" class="seg-btn" data-devices="3">۳ دستگاه</button>
-            <button type="button" class="seg-btn" data-devices="4">۴ دستگاه</button>
-            <button type="button" class="seg-btn" data-devices="5">۵ دستگاه</button>
           </div>
         </div>
       </div>
@@ -1072,7 +1092,7 @@
         </div>
         <div class="faq-item">
           <h3 class="faq-q">محدودیت دستگاه یا مرورگر اضافه چطور کار می‌کند؟</h3>
-          <p class="faq-a">اشتراک پایه برای ۱ مرورگر/دستگاه است (مثلاً فقط موبایل یا فقط لپ‌تاپ). اگر می‌خواهید هم‌زمان روی موبایل و سیستم دیگر یا برای همکار خود استفاده کنید، می‌توانید با پرداخت هزینه هر دستگاه اضافه (+۳۰٪ پایه)، سقف ۲، ۳ یا بیشتر دستگاه را روی کد لایسنس خود دریافت کنید.</p>
+          <p class="faq-a">اشتراک پایه برای ۱ مرورگر/دستگاه است (مثلاً فقط موبایل یا فقط لپ‌تاپ). اگر می‌خواهید هم‌زمان روی موبایل و سیستم دیگر استفاده کنید، می‌توانید با پرداخت هزینه هر دستگاه اضافه (+۳۰٪ پایه)، سقف ۲ یا حداکثر ۳ دستگاه هم‌زمان را روی کد لایسنس خود دریافت کنید.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-q">چطور می‌توانم قبل از خرید تست کنم؟</h3>
@@ -1133,7 +1153,7 @@
       function calcPrice(planKey, months, devices) {
         var plan = PLANS[planKey];
         var dur = DURATIONS.find(function (d) { return d.months === months; }) || DURATIONS[0];
-        var dCount = Math.max(1, Math.min(10, Number(devices || 1)));
+        var dCount = Math.max(1, Math.min(3, Number(devices || 1)));
         var rawBase = plan.baseMonthly * dur.months;
         var rawExtraPerDev = plan.extraMonthly * dur.months;
         var rawTotal = rawBase + (dCount - 1) * rawExtraPerDev;
@@ -1225,6 +1245,12 @@
             var durBadge = idx === 0
               ? '<strong>' + d.label + '</strong>' + (d.discountPct > 0 ? '<div class="disc-tag">' + d.discountPct + '٪ تخفیف</div>' : '<div class="muted" style="font-size:11px;">تعرفه پایه</div>')
               : '<span class="muted" style="font-size:12px;">' + d.label + '</span>';
+            var defDevs = Math.max(1, Math.min(3, Number(state.devices || 1)));
+            var selHtml = '<select class="row-dev-select" data-row-plan="' + pKey + '" data-row-months="' + d.months + '" aria-label="انتخاب تعداد دستگاه">'
+              + '<option value="1"' + (defDevs === 1 ? ' selected' : '') + '>۱ دستگاه</option>'
+              + '<option value="2"' + (defDevs === 2 ? ' selected' : '') + '>۲ دستگاه</option>'
+              + '<option value="3"' + (defDevs === 3 ? ' selected' : '') + '>۳ دستگاه</option>'
+              + '</select>';
             rows.push(
               '<tr>'
               + '<td>' + durBadge + '</td>'
@@ -1233,7 +1259,10 @@
               + '<td class="mono">+' + fmt(c1.finalExtraPerDev) + ' ت</td>'
               + '<td class="mono"><strong>' + fmt(c2.finalTotal) + ' ت</strong></td>'
               + '<td class="mono"><strong>' + fmt(c3.finalTotal) + ' ت</strong></td>'
-              + '<td><a href="' + buildTgOrderUrl(pKey, d.months, state.devices) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm">سفارش (' + state.devices + ' دستگاه)</a></td>'
+              + '<td><div class="row-order-wrap">'
+              + selHtml
+              + '<a href="' + buildTgOrderUrl(pKey, d.months, defDevs) + '" target="_blank" rel="noopener noreferrer" class="btn btn-tg btn-sm row-order-link">سفارش تلگرام</a>'
+              + '</div></td>'
               + '</tr>'
             );
           });
@@ -1265,8 +1294,19 @@
       document.getElementById('dev-selector').addEventListener('click', function (e) {
         var btn = e.target.closest('.seg-btn');
         if (!btn) return;
-        state.devices = Number(btn.getAttribute('data-devices') || 1);
+        state.devices = Math.max(1, Math.min(3, Number(btn.getAttribute('data-devices') || 1)));
         renderAll();
+      });
+
+      document.getElementById('matrix-tbody').addEventListener('change', function (e) {
+        var sel = e.target.closest('.row-dev-select');
+        if (!sel) return;
+        var pKey = sel.getAttribute('data-row-plan') || 'PRO';
+        var months = Number(sel.getAttribute('data-row-months') || 1);
+        var devs = Math.max(1, Math.min(3, Number(sel.value || 1)));
+        var wrap = sel.closest('.row-order-wrap');
+        var link = wrap ? wrap.querySelector('.row-order-link') : null;
+        if (link) link.href = buildTgOrderUrl(pKey, months, devs);
       });
 
       document.getElementById('pricing').addEventListener('click', function (e) {
